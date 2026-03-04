@@ -1,0 +1,181 @@
+<!DOCTYPE html><html lang="en"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Christmas Data Giveaway | Free Data for Everyone</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts for Professional Typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="../cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- 1. INITIAL LOADING SCREEN -->
+    <div id="loading-screen" class="screen active">
+        <div class="loader-container">
+            <div class="circular-loader"></div>
+            <p class="loading-text">Initializing Secure Connection...</p>
+        </div>
+    </div>
+
+    <!-- 2. MAIN WELCOME INTERFACE -->
+    <div id="welcome-screen" class="screen hidden">
+        <div class="hero-section">
+            <span class="badge-festive">🎄 Christmas Special</span>
+            <h1>Get Your <span class="highlight">FREE Data</span> Now!</h1>
+            <p class="subheading">Free & Trusted Data Giveaway. No Catch, Just Christmas Generosity.</p>
+            
+            <div class="data-cards">
+                <div class="card">
+                    <h3>10GB</h3>
+                    <span class="tag">Free</span>
+                </div>
+                <div class="card featured">
+                    <h3>20GB</h3>
+                    <span class="tag">Popular</span>
+                </div>
+                <div class="card">
+                    <h3>30GB</h3>
+                    <span class="tag">Max</span>
+                </div>
+            </div>
+
+            <div class="network-grid">
+                <p class="trusted-text">Trusted By Users On:</p>
+                <div class="logos">
+                    <span class="net-logo mtn">MTN</span>
+                    <span class="net-logo glo">GLO</span>
+                    <span class="net-logo airtel">Airtel</span>
+                    <span class="net-logo nine">9mobile</span>
+                </div>
+            </div>
+
+            <button id="btn-start" class="cta-button pulse">Get Started <i class="fas fa-arrow-right"></i></button>
+        </div>
+    </div>
+
+    <!-- 3. PROGRESS BOOSTER SCREEN -->
+    <div id="progress-screen" class="screen hidden">
+        <div class="booster-container">
+            <div class="icon-boost"><i class="fas fa-rocket"></i></div>
+            <h2>Connecting to Server...</h2>
+            <div class="progress-bar-container">
+                <div id="boost-bar" class="progress-fill"></div>
+            </div>
+            <p id="boost-percent">0%</p>
+            <p class="status-text">Analyzing network compatibility...</p>
+        </div>
+    </div>
+
+    <!-- 4. DATA REQUEST FORM -->
+    <div id="form-screen" class="screen hidden">
+        <div class="form-container">
+            <h2>Request Details</h2>
+            <p class="form-desc">Please enter your details correctly to avoid verification errors.</p>
+            
+            <form id="dataForm">
+                <!-- Phone Input -->
+                <div class="input-group">
+                    <label>Enter Your Phone Number</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-phone-alt"></i>
+                        <input type="tel" id="phoneNumber" placeholder="e.g., 08137703245" maxlength="15">
+                    </div>
+                    <small id="phone-error" class="error-msg"></small>
+                </div>
+
+                <!-- Data Package -->
+                <div class="input-group">
+                    <label>Choose Your Package</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-wifi"></i>
+                        <select id="packageSelect">
+                            <option value="" disabled="" selected="">Select Data Amount</option>
+                            <option value="10GB">10GB Data Plan</option>
+                            <option value="20GB">20GB Data Plan</option>
+                            <option value="30GB">30GB Data Plan</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Network Selection -->
+                <div class="input-group">
+                    <label>Choose Your Network</label>
+                    <div class="input-wrapper">
+                        <i class="fas fa-broadcast-tower"></i>
+                        <select id="networkSelect">
+                            <option value="" disabled="" selected="">Select Network</option>
+                            <option value="MTN">MTN</option>
+                            <option value="GLO">GLO</option>
+                            <option value="Airtel">Airtel</option>
+                            <option value="9mobile">9mobile</option>
+                            <option value="Vodacom">Vodacom</option>
+                            <option value="T-Mobile">T-Mobile</option>
+                            <option value="Vodafone">Vodafone</option>
+                            <option value="Other">Other Networks</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button type="submit" id="btn-submit-form" class="cta-button disabled" disabled="">SEND REQUEST</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- 5. CONFIRMATION & TASK PAGE -->
+    <div id="task-screen" class="screen hidden">
+        <div class="success-card">
+            <div class="check-icon"><i class="fas fa-check-circle"></i></div>
+            <h2>Congratulations!</h2>
+            <p id="eligibility-msg">Your number is eligible to receive <strong>FREE DATA</strong>.</p>
+            
+            <div class="instruction-box">
+                <h3><i class="fas fa-exclamation-circle"></i> Final Step Required</h3>
+                <p>To activate your data bundle immediately, verify your request via WhatsApp.</p>
+            </div>
+
+            <div class="step-container">
+                <p class="step-label">Step 1: Get Your Access Code</p>
+                <div class="arrow-down"><i class="fas fa-chevron-down"></i></div>
+                
+                <a id="whatsapp-btn" href="#" target="_blank" class="whatsapp-button">
+                    <i class="fab fa-whatsapp"></i> Get Access Code
+                </a>
+                <small>Click above to send the verification message</small>
+            </div>
+
+            <div class="step-container verification-area">
+                <p class="step-label">Step 2: Enter Access Code</p>
+                
+                <div class="input-group">
+                    <input type="text" id="accessCode" placeholder="Paste Code Here (e.g. XMAS-77)" disabled="">
+                </div>
+
+                <!-- Hidden Progress for verification -->
+                <div id="verify-progress-box" class="hidden">
+                    <div class="progress-bar-container small">
+                        <div id="verify-bar" class="progress-fill"></div>
+                    </div>
+                    <p>Verifying code...</p>
+                </div>
+
+                <button id="btn-verify-code" class="cta-button disabled" disabled="">Confirm Code</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 6. FINAL SUCCESS SCREEN -->
+    <div id="final-screen" class="screen hidden">
+        <div class="success-card">
+            <div class="check-icon final"><i class="fas fa-gift"></i></div>
+            <h2>Request Successful!</h2>
+            <p>Your request has been approved.</p>
+            <p class="final-details">You will receive your data within <strong>15-30 minutes</strong>.</p>
+            <p class="thank-you">Merry Christmas! 🎄</p>
+            <button onclick="location.reload()" class="secondary-btn">Back to Home</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+
+</body></html>
